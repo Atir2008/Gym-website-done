@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- ✅ SEO Meta Tags -->
+<meta name="description" content="MJ Fitness - Transform your body with our expert fitness tips, workout plans, and nutrition guidance. Stay fit, stay strong.">
+<meta name="keywords" content="MJ Fitness, fitness website, gym, workout, health, bodybuilding, muscle growth, diet, fitness trainer">
+<meta name="author" content="MJ Fitness Team">
+
+<!-- ✅ Open Graph (for Google & social media) -->
+<meta property="og:title" content="MJ Fitness - Your Fitness Partner">
+<meta property="og:description" content="Join MJ Fitness to achieve your dream physique with expert workouts and healthy meal plans.">
+<meta property="og:image" content="https://mj-fitness.netlify.app/logo.png">
+<meta property="og:url" content="https://mj-fitness.netlify.app">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="logo.png" type="image/png">
+
+
+    <title>MJ Fitness</title>
+    <link href="./src/output.css" rel="stylesheet" />
+    <link href="logo.png" rel="shortcut icon" type="image/x-icon" />
+    <link href="./src/style.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Orbitron:wght@400..900&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-auth.js"></script>
+  </head>
+  <body class="text-white bg-zinc-900">
+    <!-- Navbar -->
+    <nav
+      class="w-full fade-element backdrop-blur-lg fixed flex items-center justify-between left-0 px-6 py-4 shadow-lg top-0 z-50"
+    >
+      <div class="flex items-center space-x-3">
+        <img alt="Logo" class="h-12 w-12 rounded-full" src="logo.png" />
+        <h1 class="text-2xl font-bold font-[Poppins] tracking-wider">
+          MJ<span class="text-red-600">Fitness</span>
+        </h1>
+      </div>
+
+      <div class="absolute left-1/2 md:left-1/4 md:ms-8 md:text-center">
+        <ul
+          class="font-[Poppins] cursor-pointer font-medium text-gray-200 text-sm hidden md:flex space-x-9"
+        >
+          <li><a class="transition hover:text-red-600" href="index.html">Home</a></li>
+          <li><a class="transition hover:text-red-600" href="./src/about.html">About Us</a></li>
+          <li><a class="transition hover:text-red-600" href="./src/services.html">Memberships / Services</a></li>
+          <li><a class="transition hover:text-red-600" href="./src/services.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="relative mob-end">
+        <button class="text-white md:hidden self-end text-3xl" id="menu-btn">≡</button>
+        <ul
+          id="menu"
+          class="font-[Poppins] cursor-pointer font-medium text-gray-200 text-sm absolute bg-[#111] border border-gray-700 duration-300 ease-in-out flex-col lg:hidden md:bg-transparent md:flex-row md:hidden md:p-0 md:space-x-9 md:space-y-0 md:static p-4 right-0 rounded-xl shadow-lg space-y-4 top-12 transition-all w-48"
+        >
+          <li><a class="transition py-2 rounded-lg block hover:bg-red-600 hover:text-white px-3" href="index.html">Home</a></li>
+          <li><a class="transition py-2 rounded-lg block hover:bg-red-600 hover:text-white px-3" href="./src/about.html">About Us</a></li>
+          <li><a class="transition py-2 rounded-lg block hover:bg-red-600 hover:text-white px-3" href="./src/services.html">Memberships / Services</a></li>
+          <li><a class="transition py-2 rounded-lg block hover:bg-red-600 hover:text-white px-3" href="./src/contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <button
+        class="transition py-2 rounded-lg bg-[#E50914] font-semibold hover:bg-red-700 px-5 text-black"
+        onclick="signup()"
+      >
+        Sign In
+      </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="w-full h-screen mt-14 overflow-hidden relative">
+      <video autoplay loop muted playsinline class="w-full h-full absolute left-0 top-0 object-cover">
+        <source src="vid1.mp4" type="video/mp4" />
+      </video>
+      <div
+        class="text-center fade-element absolute flex flex-col h-full items-center justify-center left-0 md:right-0 text-white z-10"
+      >
+        <h1 class="text-2xl font-bold mb-4 md:text-5xl">
+          "Welcome to M'J <span class="text-[#E50914]">Fitness"</span>
+        </h1>
+        <p class="mb-6 px-1.5 text-xl">
+          "Once you see the results it becomes an addiction".
+        </p>
+        <button
+          class="rounded-lg bg-[#E50914] px-6 py-3"
+          onclick='window.location.href="src/contact.html"'
+        >
+          Join Now
+        </button>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="grid  grid-cols-12 lg:gap-12 mb-20 mt-20 px-10">
+      <div class="col-span-12 lg:col-span-4" id="ak">
+        <img alt="" class="w-full h-full" src="herogym.jpg" />
+      </div>
+
+      <div class="col-span-12 lg:col-span-8 md:cols-span-6 mt-8">
+        <h1 class="text-white font-semibold text-2xl">Elevate your Journey</h1>
+        <p class="text-gray-300 mt-7">
+          Every rep brings you closer to your goals. Push your limits, stay consistent, and let our trainers guide you.
+        </p>
+        <ul class="text-white list-disc list-inside mt-5 space-y-1">
+          <li>Open to members 24/7</li>
+          <li>Expert training and coaching</li>
+          <li>Great environment</li>
+          <li>Air conditioning</li>
+          <li>High-quality equipments</li>
+          <li>Easy Check-in</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Trainer Section -->
+    <div class="text-center fade-element px-7">
+      <h1 class="text-gray-300 font-extrabold text-4xl tracking-wide">Professional Trainer</h1>
+      <p class="mx-auto max-w-xl mb-10 mt-3 text-gray-400 text-lg">
+        Our expert trainer is dedicated to helping you achieve your fitness goals through personalized guidance and motivation.
+      </p>
+    </div>
+
+    <div class="text-center fade-element max-w-md mx-auto p-6">
+      <div class="p-5 rounded-xl">
+        <div class="object-cover animate-fadeIn" id="ash">
+          <img alt="Trainer" class="rotate-270" src="gymowner.jpg" id="trainer-img" />
+        </div>
+      </div>
+    </div>
+
+    <!-- BMI Calculator Section -->
+    <div class="flex items-center justify-center px-6  mt-28">
+      <div class="flex items-center justify-center min-h-screen">
+        <div
+          class="text-center bg-transparent border-white border-4 lg:w-[700px] md:w-[600px] px-6 py-10 rounded-3xl shadow-lg sm:w-[500px] w-[100%]"
+        >
+          <h2 class="text-center mb-10 font-bold text-3xl">Calculate Your Fitness Level</h2>
+
+          <div class="text-center w-full mb-10">
+            <h3 class="mb-4 font-semibold text-xl">Select Gender</h3>
+            <div class="flex justify-center space-x-8">
+              <label class="flex items-center gap-2">
+                <input class="h-5 w-5 accent-blue-500" id="aks" name="gender" type="radio" /> Male
+              </label>
+              <label class="flex items-center gap-2">
+                <input class="h-5 w-5 accent-pink-500" id="akk" name="gender" type="radio" /> Female
+              </label>
+            </div>
+          </div>
+
+          <div class="w-full flex px-6 flex-col gap-5 mb-8 rounded-4xl">
+            <input class="text-center bg-transparent border-white border placeholder-gray-400 px-4 py-2 rounded-lg w-full" id="feet" placeholder="Feet" />
+            <input class="text-center bg-transparent border-white border placeholder-gray-400 px-4 py-2 rounded-lg w-full" id="inches" placeholder="Inches" />
+            <input class="text-center bg-transparent border-white border placeholder-gray-400 px-4 py-2 rounded-lg w-full" id="weight" placeholder="Weight (kg)" />
+            <input class="text-center bg-transparent border-white border placeholder-gray-400 px-4 py-2 rounded-lg w-full" id="age" placeholder="Age" />
+            <button class="transition py-2 rounded-lg bg-blue-600 hover:bg-blue-700 mt-4 px-6 text-white" onclick="calculateBMI()">Calculate BMI</button>
+            <p class="text-center font-semibold mt-6 text-lg" id="result"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full fade-element bg-zinc-900 border-gray-700 border-t mt-20 py-10 text-gray-300">
+      <div class="mx-auto gap-8 grid max-w-6xl md:grid-cols-3 px-6">
+        <div>
+          <h1 class="text-white text-2xl font-[Poppins] font-bold mb-3">
+            MJ<span class="text-red-600">Fitness</span>
+          </h1>
+          <p class="text-sm leading-relaxed text-gray-400">
+            Building strength, discipline, and confidence. Join our community and take the first step toward your best self.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="text-white font-semibold mb-4 text-xl">Quick Links</h2>
+          <ul class="space-y-2">
+            <li><a class="transition hover:text-red-500" href="index.html">Home</a></li>
+            <li><a class="transition hover:text-red-500" href="./src/about.html">About Us</a></li>
+            <li><a class="transition hover:text-red-500" href="./src/services.html">Membership / Services</a></li>
+            <li><a class="transition hover:text-red-500" href="./src/contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="text-white font-semibold mb-4 text-xl">Connect With Us</h2>
+          <div class="flex space-x-4">
+            
+            
+            <a 
+  class="transition hover:text-red-500" 
+  href="https://www.google.com/maps/place/Jahangir%E2%80%99s+Gym/@24.9060724,67.0767723,17z/data=!3m1!4b1!4m6!3m5!1s0x3eb33f552e18bb0f:0xbcbf49759ebfcbc7!8m2!3d24.9060724!4d67.0793472!16s%2Fg%2F11c4q99pdp" 
+  target="_blank"
+  title="Open Jahangir’s Gym on Google Maps"
+>
+  <i class="text-2xl fas fa-map-marker-alt"></i>
+</a>
+
+                
+            </i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center border-gray-800 border-t mt-10 pt-5 text-gray-500 text-sm">
+        © 2025 MJ Fitness. All rights reserved.
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
+
+
+
+
